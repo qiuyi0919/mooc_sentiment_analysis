@@ -1,0 +1,200 @@
+---
+title: "Exploratory Analysis"
+format: html
+editor: visual
+---
+
+## Summary
+
+## Preparation
+
+```{r}
+library(readr)
+library(ggplot2)
+library(tidyverse)
+
+summary <- read_csv("/Users/yuqiuyi/Desktop/final_analysis_0921/course_summary_with_total.csv")
+```
+
+## Sentiment Score
+
+### Statement
+
+```{r}
+# Perform the correlation test between A and B
+cor_test_result <- cor.test(summary$Statement_Percentage, summary$mean_sentiment_score)
+
+# Extract and print the correlation coefficient and p-value
+correlation_coefficient <- cor_test_result$estimate
+p_value <- cor_test_result$p.value
+
+# Output the results
+cat("Correlation coefficient:", correlation_coefficient, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+```{r}
+# Perform the correlation test between A and B
+cor_test_result <- cor.test(summary$Question_Percentage, summary$mean_sentiment_score)
+
+# Extract and print the correlation coefficient and p-value
+correlation_coefficient <- cor_test_result$estimate
+p_value <- cor_test_result$p.value
+
+# Output the results
+cat("Correlation coefficient:", correlation_coefficient, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+### Offer
+
+```{r}
+# Perform the correlation test between A and B
+cor_test_result <- cor.test(summary$Offer_Percentage, summary$mean_sentiment_score)
+
+# Extract and print the correlation coefficient and p-value
+correlation_coefficient <- cor_test_result$estimate
+p_value <- cor_test_result$p.value
+
+# Output the results
+cat("Correlation coefficient:", correlation_coefficient, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+### Suggestion
+
+```{r}
+# Perform the correlation test between A and B
+cor_test_result <- cor.test(summary$Suggestion_Percentage, summary$mean_sentiment_score)
+
+# Extract and print the correlation coefficient and p-value
+correlation_coefficient <- cor_test_result$estimate
+p_value <- cor_test_result$p.value
+
+# Output the results
+cat("Correlation coefficient:", correlation_coefficient, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+### Command
+
+```{r}
+# Perform the correlation test between A and B
+cor_test_result <- cor.test(summary$Command_Percentage, summary$mean_sentiment_score)
+
+# Extract and print the correlation coefficient and p-value
+correlation_coefficient <- cor_test_result$estimate
+p_value <- cor_test_result$p.value
+
+# Output the results
+cat("Correlation coefficient:", correlation_coefficient, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+## The Distribution of Speech Functions
+
+### data summary
+
+```{r}
+summary_speech_function <- summary %>%
+  summarise(
+    mean_Statement = mean(Statement_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Statement = sd(Statement_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Question = mean(Question_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Question = sd(Question_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Offer = mean(Offer_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Offer = sd(Offer_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Suggestion = mean(Suggestion_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Suggestion = sd(Suggestion_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Command = mean(Command_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Command = sd(Command_Percentage, na.rm = TRUE)                   # Calculate the standard deviation of B
+  )
+print(summary_speech_function)
+
+```
+
+```{r}
+summary_speech_function_subjects <- summary %>%
+  group_by(subject) %>% 
+  summarise(
+    mean_Statement = mean(Statement_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Statement = sd(Statement_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Question = mean(Question_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Question = sd(Question_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Offer = mean(Offer_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Offer = sd(Offer_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Suggestion = mean(Suggestion_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Suggestion = sd(Suggestion_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Command = mean(Command_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Command = sd(Command_Percentage, na.rm = TRUE)                   # Calculate the standard deviation of B
+  )
+print(summary_speech_function_subjects)
+
+```
+
+```{r}
+summary_speech_function_intent <- summary %>%
+  group_by(intent) %>% 
+  summarise(
+    mean_Statement = mean(Statement_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Statement = sd(Statement_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Question = mean(Question_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Question = sd(Question_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Offer = mean(Offer_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Offer = sd(Offer_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Suggestion = mean(Suggestion_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Suggestion = sd(Suggestion_Percentage, na.rm = TRUE),                    # Calculate the standard deviation of B
+    mean_Command = mean(Command_Percentage, na.rm = TRUE),               # Calculate the mean of B
+    sd_Command = sd(Command_Percentage, na.rm = TRUE)                   # Calculate the standard deviation of B
+  )
+print(summary_speech_function_intent)
+
+```
+
+### Speech Function and Course Intent
+
+```{r}
+# Conduct a t-test to compare the means of B between the two levels of A
+t_test_result <- t.test(Statement_Percentage ~ intent, data = summary)
+
+# Extract and print the p-value and t-statistic
+p_value <- t_test_result$p.value
+t_statistic <- t_test_result$statistic
+
+# Output the results
+cat("T-statistic:", t_statistic, "\n")
+cat("P-value:", p_value, "\n")
+
+```
+
+### Speech Function and Course Field
+
+```{r}
+# Conduct a t-test to compare the means of B between the two levels of A
+t_test_result <- t.test(Statement_Percentage ~ field, data = summary)
+
+# Extract and print the p-value and t-statistic
+p_value <- t_test_result$p.value
+t_statistic <- t_test_result$statistic
+
+# Output the results
+cat("T-statistic:", t_statistic, "\n")
+cat("P-value:", p_value, "\n")
+```
+
+### Speech Functions and Subject
+
+```{r}
+# Perform ANOVA to compare the means of B across different levels of A
+anova_result <- aov(Statement_Percentage ~ subject, data = summary)
+
+# Print the summary of the ANOVA result
+summary(anova_result)
+
+# Perform Tukey's HSD test for pairwise comparison between group levels
+tukey_result <- TukeyHSD(anova_result)
+
+# Print the Tukey HSD test result
+print(tukey_result)
+
+```
